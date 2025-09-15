@@ -1,15 +1,14 @@
 // lib/screens/main/main_screen.dart
 import 'package:blu_app/config/routes/app_route_names.dart';
+import 'package:blu_app/widgets/theme_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key, required this.child});
   final Widget child;
 
-  static  List<TabSpec> tabs = [
+  static List<TabSpec> tabs = [
     TabSpec(
       label: 'خانه',
       icon: Icons.home,
@@ -36,6 +35,10 @@ class MainScreen extends StatelessWidget {
 
     return Scaffold(
       extendBody: true,
+      appBar: AppBar(
+        title: const Text('Blu Bank'),
+        actions: const [ThemeToggleSwitch(), SizedBox(width: 16)],
+      ),
       body: child,
       bottomNavigationBar: currentIndex == -1
           ? null
@@ -43,10 +46,12 @@ class MainScreen extends StatelessWidget {
               currentIndex: currentIndex,
               onTap: (i) => context.goNamed(tabs[i].routeName),
               items: tabs
-                  .map((t) => BottomNavigationBarItem(
-                        icon: Icon(t.icon),
-                        label: t.label,
-                      ))
+                  .map(
+                    (t) => BottomNavigationBarItem(
+                      icon: Icon(t.icon),
+                      label: t.label,
+                    ),
+                  )
                   .toList(),
             ),
     );
